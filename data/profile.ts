@@ -108,11 +108,27 @@ export const profile = {
   ],
   projects: [
     {
+      name: "Aaleyat",
+      role: "Backend Developer",
+      image: "/aaleyat.png",
+      date: "April 2026",
+      stack: ["PHP","Laravel","WebSocket","MySQL"],
+      highlights: [
+        `Engineered a comprehensive multi-platform equipment rental and logistics marketplace with 4 specialized applications: client app, driver app, supplier dashboard, and super-admin panel. Delivered to 1,000+ satisfied customers across UAE and Saudi Arabia, facilitating 500+ successful bookings for 50+ equipment types through a network of 200+ verified suppliers. Implemented real-time WebSocket chat for instant communication, robust notification system, secure multi-gateway payment processing with webhook automation, real-time order tracking with state-pattern workflow, and comprehensive audit logging. Optimized database performance with advanced indexing and Redis caching, utilized Laravel queues for high-volume background processing, and built business intelligence dashboards for real-time analytics and reporting.`,
+      ],
+      links: [
+        {
+          label: "Website",
+          href: "https://aaleyat.com/",
+        },
+      ],
+    },
+    {
       name: "Mkhdom",
       role: "Backend Developer",
       image: "/mkhdom.png",
       date: "Mar 2025",
-      stack: ["Laravel", "MySQL", "Mobile Backends"],
+      stack: ["PHP","Laravel","WebSocket","MySQL"],
       highlights: [
         `Built and scaled a multi-platform service marketplace serving 15,000+ users, supporting real-time chat (Node.js + 
       Redis), high-volume notifications, full auditing, and secure payments with automated webhooks (50,000+ SAR processed). 
@@ -131,7 +147,7 @@ export const profile = {
       role: "Backend Developer",
       image: "/arkan.jpeg",
       date: "May–Jun 2025",
-      stack: ["Laravel", "MySQL"],
+      stack: ["PHP","Laravel","WebSocket","MySQL"],
       highlights: [
         ` Developed and optimized ArkanSeifiya, a concert ticketing and events platform handling 5,000+ tickets per month
 with real-time availability updates, high-volume notifications and emails (10,000+ per month) via Jobs & Queues, and
@@ -146,7 +162,7 @@ database tuning.`,
       name: "Babylon Market",
       role: "Backend Developer",
       date: "Jun 2025",
-      stack: ["Laravel", "Real-time"],
+      stack: ["PHP","Laravel","WebSocket","MySQL"],
       highlights: [
       `Developed Babylon Market, a multi-platform B2B/B2C marketplace with client apps, website, supplier dashboards,
 and super-admin dashboards. Implemented a flexible EAV-based catalog with real-time inventory updates,
