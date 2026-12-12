@@ -31,7 +31,7 @@
         </div>
       </dl>
 
-      <a :href="cvHref" download class="btn-amber mt-12" @click="onDownloadCv">Download CV</a>
+      <button type="button" class="btn-amber mt-12" @click="onDownloadCv">Download CV</button>
     </div>
   </section>
 </template>
@@ -40,7 +40,6 @@
 import { profile } from "~/data/profile";
 import { onDownloadCv } from "~/utils/cv-pdf";
 
-const cvHref = profile.hero.ctas.find((c) => c.label === "Download CV")?.href;
 </script>
 
 <style lang="scss" scoped>

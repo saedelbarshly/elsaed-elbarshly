@@ -17,16 +17,13 @@
           </p>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            <a
-              v-for="cta in profile.hero.ctas"
-              :key="cta.label"
-              :href="cta.href"
-              :download="cta.label === 'Download CV' ? '' : undefined"
-              @click="cta.label === 'Download CV' && onDownloadCv($event)"
-              :class="cta.label === 'Download CV' ? 'btn-amber' : 'btn-outline-light'"
-            >
-              {{ cta.label }}
-            </a>
+            <template v-for="cta in profile.hero.ctas" :key="cta.label">
+              <!-- The CV has no file behind it: it is generated on click -->
+              <button v-if="!cta.href" type="button" class="btn-amber" @click="onDownloadCv">
+                {{ cta.label }}
+              </button>
+              <a v-else :href="cta.href" class="btn-outline-light">{{ cta.label }}</a>
+            </template>
           </div>
         </div>
 

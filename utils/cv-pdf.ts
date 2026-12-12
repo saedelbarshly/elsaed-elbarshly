@@ -265,16 +265,25 @@ function render(doc: Doc, size: number, draw: boolean): number {
   return w.y;
 }
 
-// Click handler for every "Download CV" link. The link keeps its href to the static PDF,
-// so the file still downloads if JavaScript is off or generation fails.
+// Click handler for every "Download CV" button. There is no stored PDF: the CV is always
+// built from the current data, so it can never be out of date.
 export async function onDownloadCv(event: MouseEvent) {
-  event.preventDefault();
+  const button = event.currentTarget as HTMLButtonElement | null;
+  if (button?.disabled) return;
+  if (button) {
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+  }
   try {
     await downloadCv();
   } catch (error) {
-    console.error("CV generation failed, falling back to the static PDF", error);
-    const href = (event.currentTarget as HTMLAnchorElement | null)?.href;
-    if (href) window.location.href = href;
+    console.error("CV generation failed", error);
+    window.alert("The CV couldn't be created. Please try again.");
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+    }
   }
 }
 

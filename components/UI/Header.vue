@@ -34,7 +34,7 @@
         <a href="https://github.com/saedelbarshly" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub">
           <SvgIcon name="github" />
         </a>
-        <a :href="cvHref" download class="btn-pine !h-9 whitespace-nowrap" @click="onDownloadCv">Download CV</a>
+        <button type="button" class="btn-pine !h-9 whitespace-nowrap" @click="onDownloadCv">Download CV</button>
       </div>
 
       <!-- Mobile menu button -->
@@ -71,7 +71,7 @@
           </li>
         </ul>
         <div class="flex items-center gap-3 pt-4 mt-2 border-t border-mist">
-          <a :href="cvHref" download class="btn-pine flex-1" @click="onDownloadCv">Download CV</a>
+          <button type="button" class="btn-pine flex-1" @click="onDownloadCv">Download CV</button>
           <a href="https://www.linkedin.com/in/elsaeed-elbarshly/" target="_blank" rel="noopener" class="icon-link" aria-label="LinkedIn">
             <SvgIcon name="linkedin" />
           </a>
@@ -88,7 +88,6 @@
 import { profile } from "~/data/profile";
 import { onDownloadCv } from "~/utils/cv-pdf";
 
-const cvHref = profile.hero.ctas.find((c) => c.label === "Download CV")?.href;
 
 const links = [
   { id: "about", label: "About" },

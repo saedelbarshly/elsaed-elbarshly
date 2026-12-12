@@ -3,7 +3,8 @@ export const profile = {
     name: "Elsaed Elbarshly",
     title: "Software Engineer",
     ctas: [
-      { label: "Download CV", href: "/Elsaed-Elbarshly-cv.pdf" },
+      // No file behind this: the CV PDF is generated from this data on click (utils/cv-pdf.ts)
+      { label: "Download CV" },
       { label: "Get in touch", href: "mailto:eelbarshly@gmail.com" },
     ],
   },
