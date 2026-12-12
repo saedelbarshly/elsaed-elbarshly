@@ -1,108 +1,169 @@
 <template>
-  <div>
-    <div class="bgG h-[160px] w-full" />
+  <section id="top" class="hero">
+    <div class="container relative pt-16 pb-14 md:pt-24 md:pb-20">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+        <div>
+          <h1 class="hero-name">
+            <span class="reveal" style="--d: 0ms">{{ firstName }}</span>
+            <span class="reveal" style="--d: 120ms">{{ lastName }}</span>
+          </h1>
 
-    <div class="container md:px-16">
-      <div class="-mt-16 relative">
-        <div class="primary-shadow" />
+          <p class="mt-6 font-display text-2xl md:text-3xl font-medium text-mint">
+            {{ profile.hero.title }}
+          </p>
 
-        <div class="flex flex-col md:flex-row items-center md:items-end gap-4">
-          <div
-            class="size-[180px] md:size-[232px] rounded-[36px] flex items-center justify-center bgGlass"
-          >
-            <img
-              src="~/assets/images/avatar.jpeg"
-              :alt="profile.hero.name"
-              class="size-[160px] md:size-[200px] object-cover rounded-[20px]"
-            />
-          </div>
+          <p class="mt-4 max-w-xl text-lg text-paper/80">
+            {{ tagline }}
+          </p>
 
-          <div
-            class="pb-6 flex flex-col md:flex-row items-center md:items-end justify-between flex-1 gap-6 md:gap-4"
-          >
-            <div class="text-center md:text-left">
-              <h2 class="text-2xl font-bold">{{ profile.hero.name }}</h2>
-
-              <p
-                class="text-sm text-gray-500 max-w-[260px] mx-auto md:mx-0 mb-3 hover:text-black transition-all"
-              >
-                {{ profile.hero.title }}
-              </p>
-
-              <div
-                class="flex items-center gap-2 justify-center md:justify-start"
-              >
-                <a
-                  v-for="cta in profile.hero.ctas"
-                  :key="cta.label"
-                  :href="cta.href"
-                  :download="cta.label === 'Download CV'"
-                  class="bg-primary px-4 py-2 rounded-2xl text-sm hover:bg-primary/80 transition-all"
-                  :class="
-                    cta.label === 'Get in touch'
-                      ? 'bg-transparent text-primary border border-primary hover:bg-primary hover:text-white'
-                      : 'text-white'
-                  "
-                >
-                  {{ cta.label }}
-                </a>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-6 md:gap-10">
-              <div
-                v-for="counter in profile.hero.counters"
-                :key="counter.label"
-                class="flex flex-col items-center md:items-start gap-1"
-              >
-                <span
-                  class="text-sm text-gray-500 hover:text-black transition-all"
-                >
-                  {{ counter.label }}
-                </span>
-
-                <span class="text-2xl font-bold text-black">{{
-                  counter.value
-                }}</span>
-              </div>
-            </div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              v-for="cta in profile.hero.ctas"
+              :key="cta.label"
+              :href="cta.href"
+              :download="cta.label === 'Download CV' ? '' : undefined"
+              :class="cta.label === 'Download CV' ? 'btn-amber' : 'btn-outline-light'"
+            >
+              {{ cta.label }}
+            </a>
           </div>
         </div>
+
+        <figure class="portrait">
+          <img
+            src="~/assets/images/avatar.jpeg"
+            :alt="`Portrait of ${profile.hero.name}`"
+            class="w-full h-full object-cover"
+            draggable="false"
+          />
+        </figure>
+      </div>
+
+      <!-- The request trace: what a request passes through in the systems I build -->
+      <div class="trace mt-16" aria-label="A request moving from client to API, queue, database and AI agent">
+        <div class="trace-line" aria-hidden="true">
+          <span class="trace-pulse" />
+        </div>
+        <ol class="trace-nodes">
+          <li v-for="(node, i) in trace" :key="node" class="trace-node" :style="{ '--i': i }">
+            <span class="trace-dot" aria-hidden="true" />
+            <span class="trace-label">{{ node }}</span>
+          </li>
+        </ol>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup>
 import { profile } from "~/data/profile";
+
+const [firstName, ...rest] = profile.hero.name.split(" ");
+const lastName = rest.join(" ");
+
+const tagline =
+  "Software engineer with 3+ years building scalable backend systems in production, now focused on AI-heavy applications: document intelligence, retrieval and AI agents.";
+
+const trace = ["Client", "API", "Queue", "Database", "AI agent"];
 </script>
 
 <style lang="scss" scoped>
-.bgG {
-  background: linear-gradient(
-    90deg,
-    #ffffff 0%,
-    #dfd4fe 50.96%,
-    #fedeff 98.96%
-  );
+.hero {
+  @apply bg-pine-deep text-paper overflow-hidden;
+  // A quiet grid, like graph paper for system diagrams
+  background-image: linear-gradient(rgb(168 213 194 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(168 213 194 / 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.bgGlass {
-  background: linear-gradient(
-    134.34deg,
-    rgba(255, 255, 255, 0.6) 9.36%,
-    rgba(255, 251, 251, 0.1) 93.82%
-  );
-  backdrop-filter: blur(30px);
-  box-shadow: 0px 4px 25px 0px #fffbfb40;
+// Softer name: medium-semibold weight, gentler tracking, smaller ceiling
+.hero-name {
+  @apply font-display text-paper flex flex-col;
+  font-weight: 560;
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 48;
 }
 
-.primary-shadow {
-  width: 246.73160525106027px;
-  height: 64.2130869311317px;
-  background: #727af9;
-  filter: blur(30px);
-  position: absolute;
-  top: 5px;
+// Page-load reveal: each line of the name slides up from a mask
+.reveal {
+  display: block;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  animation-delay: var(--d);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.portrait {
+  @apply relative mx-auto lg:mx-0 w-56 h-64 md:w-72 md:h-80 rounded-[28px] overflow-hidden;
+  box-shadow: 14px 14px 0 0 #e9a23b;
+}
+
+// --- Trace -------------------------------------------------------------
+.trace {
+  @apply relative;
+}
+
+.trace-line {
+  @apply absolute left-2 right-2 top-[7px] h-0.5;
+  background: rgb(168 213 194 / 0.25);
+}
+
+.trace-pulse {
+  @apply absolute top-1/2 w-24 h-1 -translate-y-1/2 rounded-full;
+  background: linear-gradient(90deg, transparent, #e9a23b);
+  animation: travel 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.6s both;
+}
+
+@keyframes travel {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: calc(100% - 6rem);
+    opacity: 0;
+  }
+}
+
+.trace-nodes {
+  @apply relative flex justify-between;
+}
+
+.trace-node {
+  @apply flex flex-col items-center gap-3 first:items-start last:items-end;
+}
+
+.trace-dot {
+  @apply block w-4 h-4 rounded-full border-2 bg-pine-deep;
+  border-color: #a8d5c2;
+  // Each node lights up as the pulse reaches it
+  animation: light 0.4s ease-out both;
+  animation-delay: calc(0.6s + var(--i) * 0.55s);
+}
+
+@keyframes light {
+  to {
+    background: #e9a23b;
+    border-color: #e9a23b;
+    box-shadow: 0 0 0 6px rgb(233 162 59 / 0.18);
+  }
+}
+
+.trace-label {
+  @apply text-xs sm:text-sm text-mint whitespace-nowrap;
 }
 </style>

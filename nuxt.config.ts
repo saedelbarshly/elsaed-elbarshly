@@ -21,6 +21,14 @@ export default defineNuxtConfig({
       },
     ],
   ],
+  // The old tab pages now live as sections on one scrolling page
+  routeRules: {
+    "/education": { redirect: "/#education" },
+    "/experience": { redirect: "/#experience" },
+    "/projects": { redirect: "/#projects" },
+    "/skills": { redirect: "/#skills" },
+    "/additional-information": { redirect: "/#more" },
+  },
   vite: {
     plugins: [svgLoader()],
   },

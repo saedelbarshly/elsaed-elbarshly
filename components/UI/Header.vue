@@ -1,150 +1,178 @@
 <template>
-  <nav class="absolute top-0 left-0 right-0 z-50">
-    <div class="container h-16 py-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-1.5">
-          <SvgIcon name="logo" />
+  <header class="site-header" :class="{ 'is-scrolled': scrolled }">
+    <div class="container h-16 flex items-center justify-between gap-6">
+      <a href="#top" class="font-display font-semibold text-lg text-ink whitespace-nowrap">
+        {{ profile.hero.name }}
+      </a>
 
-          <h2 class="font-bold">Portfolio</h2>
-        </div>
-
-        <!-- Mobile Menu Button -->
-        <!-- <button @click="isMenuOpen = !isMenuOpen" class="lg:hidden">
-          <SvgIcon :name="isMenuOpen ? 'close' : 'menu'" class="size-6" />
-        </button> -->
-
-        <!-- Desktop Menu -->
-        <div class="hidden lg:flex items-center gap-10 header-links">
-          <!-- <ul class="flex items-center gap-10">
-            <li v-for="link in links" :key="link.to" class="link">
-              <nuxt-link :to="link.to" class="inline-block size-full">
-                {{ link.label }}
-              </nuxt-link>
-            </li>
-          </ul> -->
-
-          <div class="flex items-center gap-4">
-            <a target="_blank" href="mailto:eelbarshly@gmail.com">
-              <SvgIcon name="sms" />
-            </a>
-
-            <a target="_blank" href="https://saedelbarshly.github.io">
-              <SvgIcon name="github" />
-            </a>
-
+      <!-- Desktop: section links with the current section highlighted -->
+      <nav class="hidden lg:block" aria-label="Sections">
+        <ul class="flex items-center gap-1">
+          <li v-for="link in links" :key="link.id">
             <a
-              target="_blank"
-              href="https://www.linkedin.com/in/elsaid-elbarshly"
+              :href="`#${link.id}`"
+              class="nav-link"
+              :class="{ 'is-active': active === link.id }"
+              :aria-current="active === link.id ? 'true' : undefined"
             >
-              <SvgIcon name="linkedin" class="text-[#0a66c2]" />
+              {{ link.label }}
             </a>
+          </li>
+        </ul>
+      </nav>
 
-            <a
-              class="bg-primary text-white px-4 py-2 rounded-2xl text-sm hover:bg-primary/80 transition-all"
-              href="/Elsaed-Elbarhsly-cv.pdf"
-              download
-            >
-              Download CV
-            </a>
-
-            <img
-              src="~/assets/images/avatar.jpeg"
-              alt="Elsaed Elbarhsly"
-              class="size-8 object-cover rounded-full drop-shadow-lg"
-              draggable="false"
-            />
-          </div>
-        </div>
+      <div class="hidden lg:flex items-center gap-3">
+        <a
+          :href="`https://www.linkedin.com/in/elsaeed-elbarshly/`"
+          target="_blank"
+          rel="noopener"
+          class="icon-link"
+          aria-label="LinkedIn"
+        >
+          <SvgIcon name="linkedin" />
+        </a>
+        <a href="https://github.com/saedelbarshly" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub">
+          <SvgIcon name="github" />
+        </a>
+        <a :href="cvHref" download class="btn-pine !h-9 whitespace-nowrap">Download CV</a>
       </div>
 
-      <!-- Mobile Menu -->
-      <div
-        v-show="isMenuOpen"
-        class="lg:hidden fixed inset-0 bg-white z-50 pt-20 px-4"
+      <!-- Mobile menu button -->
+      <button
+        type="button"
+        class="icon-link menu-button"
+        :aria-expanded="isMenuOpen"
+        aria-controls="mobile-menu"
+        @click="isMenuOpen = !isMenuOpen"
       >
-        <div class="flex flex-col gap-6">
-          <ul class="flex flex-col gap-4">
-            <li v-for="link in links" :key="link.to" class="link">
-              <nuxt-link
-                :to="link.to"
-                class="inline-block size-full text-lg"
-                @click="isMenuOpen = false"
-              >
-                {{ link.label }}
-              </nuxt-link>
-            </li>
-          </ul>
+        <span class="sr-only">{{ isMenuOpen ? "Close menu" : "Open menu" }}</span>
+        <svg v-if="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
 
-          <div class="flex items-center gap-4">
-            <nuxt-link target="_blank" to="mailto:eelbarshly@gmail.com">
-              <SvgIcon name="sms" class="size-6" />
-            </nuxt-link>
-
-            <nuxt-link target="_blank" to="https://saedelbarshly.github.io">
-              <SvgIcon name="github" class="size-6" />
-            </nuxt-link>
-
-            <nuxt-link
-              target="_blank"
-              to="https://www.linkedin.com/in/elsaid-elbarshly"
+    <!-- Mobile menu -->
+    <div v-show="isMenuOpen" id="mobile-menu" class="lg:hidden border-t border-mist bg-paper">
+      <nav class="container py-4" aria-label="Sections">
+        <ul class="flex flex-col">
+          <li v-for="link in links" :key="link.id">
+            <a
+              :href="`#${link.id}`"
+              class="block py-3 font-display text-2xl font-semibold"
+              :class="active === link.id ? 'text-pine' : 'text-ink'"
+              @click="isMenuOpen = false"
             >
-              <SvgIcon name="linkedin" class="text-[#0a66c2] size-6" />
-            </nuxt-link>
-          </div>
-
-          <a
-            class="bg-primary text-white px-4 py-2 rounded-2xl text-sm hover:bg-primary/80 transition-all text-center"
-            href="/Elsaed-Elbarhsly-cv.pdf"
-            download
-          >
-            Download CV
+              {{ link.label }}
+            </a>
+          </li>
+        </ul>
+        <div class="flex items-center gap-3 pt-4 mt-2 border-t border-mist">
+          <a :href="cvHref" download class="btn-pine flex-1">Download CV</a>
+          <a href="https://www.linkedin.com/in/elsaeed-elbarshly/" target="_blank" rel="noopener" class="icon-link" aria-label="LinkedIn">
+            <SvgIcon name="linkedin" />
+          </a>
+          <a href="https://github.com/saedelbarshly" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub">
+            <SvgIcon name="github" />
           </a>
         </div>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 </template>
 
 <script setup>
-const isMenuOpen = ref(false);
+import { profile } from "~/data/profile";
+
+const cvHref = profile.hero.ctas.find((c) => c.label === "Download CV")?.href;
 
 const links = [
-  {
-    label: "About",
-    to: "/",
-  },
-  {
-    label: "Education",
-    to: "/education",
-  },
-  {
-    label: "Experience",
-    to: "/experience",
-  },
-  {
-    label: "Projects",
-    to: "/projects",
-  },
-  {
-    label: "Skills",
-    to: "/skills",
-  },
-  {
-    label: "Additional Information",
-    to: "/additional-information",
-  },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "more", label: "More" },
+  { id: "contact", label: "Contact" },
 ];
+
+const isMenuOpen = ref(false);
+const scrolled = ref(false);
+const active = ref("");
+
+let observer;
+const onScroll = () => {
+  scrolled.value = window.scrollY > 8;
+};
+
+onMounted(() => {
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Highlight the section that crosses the upper third of the viewport
+  observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) active.value = entry.target.id;
+      });
+    },
+    { rootMargin: "-30% 0px -65% 0px" }
+  );
+  links.forEach(({ id }) => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", onScroll);
+  observer?.disconnect();
+});
 </script>
 
 <style lang="scss" scoped>
-.header-links {
-  .link {
-    a {
-      @apply text-sm hover:text-black hover:font-semibold transition-all text-gray-500 font-medium;
-      &.router-link-active.router-link-exact-active {
-        @apply text-black font-semibold;
-      }
+.site-header {
+  @apply sticky top-0 z-50 bg-paper/90 transition-colors;
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid transparent;
+
+  &.is-scrolled {
+    @apply border-mist;
+  }
+}
+
+.nav-link {
+  @apply relative block px-2.5 py-2 text-sm font-medium text-slate rounded-full transition-colors whitespace-nowrap;
+
+  &:hover {
+    @apply text-ink;
+  }
+
+  &.is-active {
+    @apply text-ink;
+
+    &::after {
+      content: "";
+      @apply absolute left-2.5 right-2.5 bottom-0.5 h-0.5 bg-amber rounded-full;
     }
+  }
+}
+
+.icon-link {
+  @apply inline-flex items-center justify-center w-9 h-9 rounded-full text-ink transition-colors;
+
+  &:hover {
+    @apply bg-mist;
+  }
+}
+
+// Scoped styles beat utilities, so the breakpoint lives here too
+@media (min-width: 992px) {
+  .menu-button {
+    display: none;
   }
 }
 </style>

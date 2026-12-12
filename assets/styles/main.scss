@@ -121,9 +121,108 @@
   font-style: normal;
 }
 
+html {
+  scroll-behavior: smooth;
+  // Keeps section headings clear of the sticky header when jumping to #anchors
+  scroll-padding-top: 5rem;
+}
+
 body {
   font-family: "Figtree", sans-serif;
-  &::selection {
-    @apply text-primary bg-transparent;
+  @apply bg-paper text-ink antialiased;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: #e9a23b;
+  color: #172026;
+}
+
+:focus-visible {
+  outline: 2px solid #e9a23b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Shared building blocks used by every section
+@layer components {
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .section-head {
+    @apply grid gap-4 mb-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-end lg:gap-12;
+  }
+
+  .section-title {
+    @apply font-display text-ink;
+    font-weight: 560;
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 48;
+  }
+
+  .section-intro {
+    @apply text-slate text-lg max-w-xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full text-sm font-semibold transition-colors duration-200;
+  }
+
+  .btn-amber {
+    @apply btn bg-amber text-ink;
+
+    &:hover {
+      background: #f0b558;
+    }
+  }
+
+  .btn-outline-light {
+    @apply btn text-paper;
+    border: 1.5px solid rgb(244 246 243 / 0.5);
+
+    &:hover {
+      @apply bg-paper text-pine-deep;
+    }
+  }
+
+  .btn-pine {
+    @apply btn bg-pine text-paper;
+
+    &:hover {
+      @apply bg-pine-deep;
+    }
+  }
+
+  .tag {
+    @apply inline-block px-2.5 py-1 rounded-md text-[13px] font-medium text-ink bg-paper;
+    border: 1px solid #dde4e0;
+  }
+
+  // "What changed" in bold ink, "how" in slate, with a pine rule on the left
+  .story {
+    @apply text-slate leading-relaxed pl-4;
+    border-left: 2px solid rgb(30 91 79 / 0.28);
+
+    strong {
+      @apply font-semibold text-ink;
+    }
   }
 }

@@ -1,108 +1,69 @@
 <template>
-  <div>
-    <div class="mb-5">
-      <h3 class="text-lg font-medium mb-3 border-b w-fit">About Me</h3>
-
-      <p class="w-3/4">
-        {{ profile.about.blurb }}
-      </p>
-    </div>
-
-    <div class="mb-5">
-      <h3 class="text-lg font-medium mb-3 border-b w-fit">
-        Companies I've Worked With
-      </h3>
-
-      <div class="flex flex-wrap gap-10">
-        <a
-          v-for="company in profile.about.companies"
-          :key="company.name"
-          :href="company.href"
-          class="flex items-center gap-2 group hover:-translate-y-1 transition-all"
-          target="_blank"
-        >
-          <img
-            :src="company.image"
-            :alt="company.name"
-            class="w-10 h-10 object-cover rounded-full border border-gray-200"
-            draggable="false"
-          />
-          <span
-            class="text-lg font-medium group-hover:underline transition-all"
-            style="color: rgb(0, 108, 219)"
-          >
-            {{ company.name }}
-          </span>
-        </a>
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">About</h2>
       </div>
-    </div>
 
-    <div class="mb-5">
-      <h3 class="text-lg font-medium mb-3 border-b w-fit">What I'm Doing</h3>
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
+        <!-- Companies sit beside the story on wide screens -->
+        <div class="order-2 lg:order-1">
+          <h3 class="sub-title">Where I've worked</h3>
+          <ul class="space-y-1">
+            <li v-for="company in profile.about.companies" :key="company.name">
+              <a :href="company.href" target="_blank" rel="noopener" class="company">
+                <img
+                  v-if="company.image"
+                  :src="company.image"
+                  :alt="''"
+                  class="w-10 h-10 rounded-full object-cover bg-surface border border-mist"
+                  draggable="false"
+                />
+                <span
+                  v-else
+                  class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold bg-pine text-paper"
+                  aria-hidden="true"
+                >
+                  {{ company.initials }}
+                </span>
+                <span class="font-medium text-ink">{{ company.name }}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div
-          v-for="service in profile.about.doing"
-          :key="service.title"
-          class="service-card"
-        >
-          <div class="icon-wrapper">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"
-              />
-            </svg>
+        <p class="order-1 lg:order-2 text-xl md:text-2xl leading-relaxed text-ink max-w-[38rem]">
+          {{ profile.about.blurb }}
+        </p>
+      </div>
+
+      <!-- What I do -->
+      <div class="mt-20">
+        <h3 class="sub-title">What I do</h3>
+        <div class="grid gap-5 md:grid-cols-2">
+          <div v-for="service in profile.about.doing" :key="service.title" class="service">
+            <h4 class="font-display text-xl font-medium text-ink mb-2">
+              {{ service.title }}
+            </h4>
+            <p class="text-slate max-w-md">{{ service.text }}</p>
           </div>
-
-          <h4 class="font-semibold mb-1">{{ service.title }}</h4>
-
-          <p class="text-sm text-gray-600">
-            {{ service.text }}
-          </p>
         </div>
       </div>
-    </div>
 
-    <div class="mb-5">
-      <h3 class="text-lg font-medium mb-3 border-b w-fit">Responsibilities</h3>
-
-      <div class="responsibilities-grid">
-        <div
-          v-for="responsibility in profile.about.responsibilities"
-          :key="responsibility"
-          class="responsibility-item"
-        >
-          <div class="icon-wrapper">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
+      <!-- How I work -->
+      <div class="mt-20">
+        <h3 class="sub-title">How I work</h3>
+        <ul class="grid gap-x-12 gap-y-4 md:grid-cols-2">
+          <li v-for="item in profile.about.responsibilities" :key="item" class="flex gap-3 text-ink">
+            <svg class="mt-1 h-5 w-5 flex-shrink-0 text-pine" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-          </div>
-
-          <p>{{ responsibility }}</p>
-        </div>
+            <span>{{ item }}</span>
+          </li>
+        </ul>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup>
@@ -110,44 +71,22 @@ import { profile } from "~/data/profile";
 </script>
 
 <style lang="scss" scoped>
-.service-card {
-  @apply bg-white p-6 rounded-xl shadow-lg transition-all duration-300;
-  border: 1px solid #e5e7eb;
+.sub-title {
+  @apply font-display text-lg font-semibold text-slate mb-6;
+}
+
+.company {
+  @apply flex items-center gap-4 py-2 -mx-2 px-2 rounded-xl transition-colors;
 
   &:hover {
-    @apply transform -translate-y-1;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),
-      0 8px 10px -6px rgb(0 0 0 / 0.1);
-  }
-
-  .icon-wrapper {
-    @apply w-10 h-10 rounded-lg flex items-center justify-center mb-2;
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-    color: white;
+    @apply bg-surface;
   }
 }
 
-.responsibilities-grid {
-  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
-}
-
-.responsibility-item {
-  @apply flex items-start gap-3 p-4 bg-white rounded-lg shadow-sm transition-all duration-300;
-  border: 1px solid #e5e7eb;
-
-  &:hover {
-    @apply transform -translate-y-1;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-  }
-
-  .icon-wrapper {
-    @apply w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0;
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-    color: white;
-  }
-
-  p {
-    @apply text-sm text-gray-600;
-  }
+// Soft tinted panel instead of a hard black rule
+.service {
+  @apply p-6 rounded-2xl bg-surface;
+  border: 1px solid #e6ece8;
+  box-shadow: 0 1px 2px rgb(15 58 51 / 0.04), 0 8px 24px -12px rgb(15 58 51 / 0.12);
 }
 </style>

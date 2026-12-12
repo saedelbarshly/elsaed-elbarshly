@@ -12,7 +12,19 @@ module.exports = {
   darkMode: "class",
   theme: {
     colors: {
-      primary: "#727AF9",
+      // Redesign palette ("request trace"): pine greens, signal amber, cool paper
+      paper: "#F4F6F3",
+      surface: "#FFFFFF",
+      ink: "#172026",
+      slate: "#56636B",
+      mist: "#DDE4E0",
+      pine: "#1E5B4F",
+      "pine-deep": "#0F3A33",
+      mint: "#A8D5C2",
+      amber: "#E9A23B",
+
+      // Legacy keys kept so older markup still compiles
+      primary: "#1E5B4F",
       desc: "#73758C",
       secondary: "#9498B6",
       border: "#999999",
@@ -26,32 +38,26 @@ module.exports = {
       red: colors.red,
       blue: colors.blue,
       transparent: "transparent",
+      current: "currentColor",
     },
     extend: {},
     screens: {
       sm: "576px",
-      // => @media (min-width: 640px) { ... }
       md: "768px",
-      // => @media (min-width: 768px) { ... }
       lg: "992px",
-      // => @media (min-width: 992px) { ... }
       xl: "1200px",
-      // => @media (min-width: 1280px) { ... }
       "2xl": "1400px",
-      // => @media (min-width: 1536px) { ... }
     },
     container: {
       center: true,
       padding: {
-        DEFAULT: "0.5rem",
-        // sm: "1.5rem",
-        lg: "1rem",
-        // xl: "3rem",
-        // "2xl": "4rem",
+        DEFAULT: "1.25rem",
+        md: "2rem",
       },
     },
     fontFamily: {
-      outfit: ["", ""],
+      display: ['"Bricolage Grotesque"', "Figtree", "sans-serif"],
+      body: ["Figtree", "sans-serif"],
     },
   },
   plugins: [],
