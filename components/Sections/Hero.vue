@@ -22,6 +22,7 @@
               :key="cta.label"
               :href="cta.href"
               :download="cta.label === 'Download CV' ? '' : undefined"
+              @click="cta.label === 'Download CV' && onDownloadCv($event)"
               :class="cta.label === 'Download CV' ? 'btn-amber' : 'btn-outline-light'"
             >
               {{ cta.label }}
@@ -57,6 +58,7 @@
 
 <script setup>
 import { profile } from "~/data/profile";
+import { onDownloadCv } from "~/utils/cv-pdf";
 
 const [firstName, ...rest] = profile.hero.name.split(" ");
 const lastName = rest.join(" ");

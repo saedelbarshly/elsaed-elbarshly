@@ -7,6 +7,17 @@ export const profile = {
       { label: "Get in touch", href: "mailto:eelbarshly@gmail.com" },
     ],
   },
+  // Only used by the generated PDF CV (utils/cv-pdf.ts), laid out like the Amazon SDE CV.
+  // Everything else in the CV comes from the same data the site shows.
+  cv: {
+    fileName: "Elsaed_Elbarshly_Software_Engineer.pdf",
+    headline: "Software Engineer | Backend, Python, Distributed Systems",
+    location: "Cairo, Egypt, open to relocation",
+    links: [
+      { label: "linkedin.com/in/elsaeed-elbarshly", href: "https://www.linkedin.com/in/elsaeed-elbarshly/" },
+      { label: "github.com/saedelbarshly", href: "https://github.com/saedelbarshly" },
+    ],
+  },
   about: {
     blurb:
       "Software engineer with 3+ years of building and running backend systems in production. I've designed and scaled applications across different technology stacks, from marketplaces and logistics platforms to enterprise services handling 100K+ requests a day, and several of them are live today serving real customers. Lately most of my work has been on AI-heavy applications: document intelligence, retrieval pipelines and AI agents built into existing products. I stay with what I ship after launch, monitoring it, tracking down failures and keeping it fast as it grows.",
@@ -209,6 +220,11 @@ export const profile = {
       ],
       stack: ["PHP", "Laravel", "MySQL", "Redis", "WebSockets"],
       links: [{ label: "Website", href: "https://aaleyat.com/" }],
+      cv: {
+        title: "Aaleyat, equipment-rental marketplace (live)",
+        link: { label: "aaleyat.com", href: "https://aaleyat.com/" },
+        summary: "Built the backend for 4 apps serving 1,000+ customers, 200+ suppliers and 500+ bookings: REST APIs, real-time tracking, payments, webhooks and Redis-backed background jobs.",
+      },
     },
     {
       name: "Mkhdom",
@@ -242,6 +258,11 @@ export const profile = {
           href: "https://play.google.com/store/apps/details?id=com.alalmiyalhura.mkhdom",
         },
       ],
+      cv: {
+        title: "Mkhdom, service marketplace (live)",
+        link: { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.alalmiyalhura.mkhdom" },
+        summary: "Made the platform over 70% faster after launch with database indexes, queue tuning and code restructuring; processed 50,000+ SAR in payments for 15,000+ users.",
+      },
     },
     {
       name: "Babylon Market",
@@ -274,6 +295,11 @@ export const profile = {
       ],
       stack: ["PHP", "Laravel", "MySQL", "Queues", "WebSockets"],
       links: [{ label: "Website", href: "https://babylon-market.com/" }],
+      cv: {
+        title: "Babylon Market, B2B2C marketplace (live)",
+        link: { label: "babylon-market.com", href: "https://babylon-market.com/" },
+        summary: "Led backend for 100K+ users; imported 1M+ spreadsheet rows without blocking requests using chunked queue jobs.",
+      },
     },
   ],
   // Grouped like the Amazon CV so the same data can feed a generated PDF later.
@@ -283,7 +309,7 @@ export const profile = {
       title: "Languages",
       icon: "code",
       summary: "I've shipped production code in several languages and pick the one that fits the problem.",
-      items: ["Python", "PHP", "C#", "JavaScript (Node.js)", "SQL", "Java (basic)"],
+      items: ["Python", "PHP", "JavaScript (Node.js)", "SQL", "Java (basic)"],
     },
     {
       title: "Backend & APIs",

@@ -31,5 +31,10 @@ export default defineNuxtConfig({
   },
   vite: {
     plugins: [svgLoader()],
+    // Pre-bundle jsPDF at startup. Otherwise the first "Download CV" click makes Vite
+    // discover it, re-optimize dependencies and reload the dev server mid-session.
+    optimizeDeps: {
+      include: ["jspdf"],
+    },
   },
 });
